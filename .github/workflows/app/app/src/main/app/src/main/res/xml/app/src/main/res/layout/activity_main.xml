@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+    <Button android:id="@+id/btnCapture" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Разрешить захват экрана"/>
+    <Button android:id="@+id/btnStart" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Старт"/>
+    <Button android:id="@+id/btnStop" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Стоп"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <TextView android:id="@+id/logView" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="12sp"/>
+    </ScrollView>
+</LinearLayout>
