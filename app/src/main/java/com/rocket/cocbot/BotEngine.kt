@@ -32,8 +32,8 @@ object BotEngine {
                 val tplClosePopup = loadIfExists(ctx, "btn_close_popup.png")
                 val tplRemove = loadIfExists(ctx, "btn_remove_obstacle.png")
 
-                val troops = allFiles.filter { it.startsWith("troop_") }.map { loadIfExists(ctx, it) }
-                val obstacles = allFiles.filter { it.startsWith("obstacle_") }.map { loadIfExists(ctx, it) }
+                val troops = allFiles.filter { it.startsWith("troop_") }.map { loadIfExists(ctx, it) }.filterNotNull()
+                val obstacles = allFiles.filter { it.startsWith("obstacle_") }.map { loadIfExists(ctx, it) }.filterNotNull()
 
                 log("Загружено войск: ${troops.size}, препятствий: ${obstacles.size}")
 
