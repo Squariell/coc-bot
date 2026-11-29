@@ -19,14 +19,21 @@ class MainActivity : AppCompatActivity() {
             val mgr = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
             startActivityForResult(mgr.createScreenCaptureIntent(), 100)
         }
+        
         findViewById<Button>(R.id.btnStart).setOnClickListener {
-            BotEngine.start(this) { msg -> runOnUiThread { log.append("$msg\n") } }
+            BotEngine.start(this) { msg: String -> 
+                runOnUiThread { 
+                    log.append("$msg\n") 
+                } 
+            }
             log.append("Бот запущен\n")
         }
+        
         findViewById<Button>(R.id.btnStop).setOnClickListener {
             BotEngine.stop()
             log.append("Бот остановлен\n")
         }
+        
         log.append("1) Разреши захват экрана\n2) Включи Accessibility для CoC Bot\n3) Жми Старт\n")
     }
 
